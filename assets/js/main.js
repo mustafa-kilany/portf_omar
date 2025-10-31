@@ -14,19 +14,42 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // Simple project filter
 (function () {
-  const buttons = document.querySelectorAll('[data-filter]');
-  const cards = document.querySelectorAll('.project-card');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      buttons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const category = btn.getAttribute('data-filter');
-      cards.forEach((card) => {
-        const isMatch = category === 'all' || card.getAttribute('data-category') === category;
-        card.classList.toggle('hide', !isMatch);
+  function initFilter() {
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.project-card');
+    
+    if (buttons.length === 0 || cards.length === 0) return;
+    
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Update active button
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Get filter category
+        const category = btn.getAttribute('data-filter');
+        
+        // Filter cards
+        cards.forEach((card) => {
+          const cardCategory = card.getAttribute('data-category');
+          if (category === 'all' || cardCategory === category) {
+            card.classList.remove('hide');
+          } else {
+            card.classList.add('hide');
+          }
+        });
       });
     });
-  });
+  }
+  
+  // Run immediately if DOM is ready, otherwise wait
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFilter);
+  } else {
+    initFilter();
+  }
 })();
 
 // Contact form submission

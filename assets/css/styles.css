@@ -46,7 +46,7 @@ html, body {
 /* Qualifications list emphasis */
 .about-qual { font-size: 1.05rem; color: #2b2f36; }
 .about-qual li { margin-bottom: .35rem; }
-.about-qual strong { color: var(--brand); }
+.about-qual strong { color: #2b2f36; font-weight: 700; }
 
 /* Navbar */
 .navbar-brand { letter-spacing: 0.2px; }
@@ -70,8 +70,13 @@ section { scroll-margin-top: 80px; }
   color: #fff;
 }
 
-.project-card { transition: transform .2s ease, opacity .2s ease; }
-.project-card.hide { opacity: 0; transform: scale(.98); pointer-events: none; }
+.project-card { 
+  display: block;
+  transition: transform .2s ease, opacity .2s ease; 
+}
+.project-card.hide { 
+  display: none !important; 
+}
 
 /* Footer */
 footer { background: #fff; }
