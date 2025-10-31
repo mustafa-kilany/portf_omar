@@ -52,10 +52,20 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   }
 })();
 
-// Contact form submission
+// Contact form submission with EmailJS
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 const sendBtn = document.getElementById('sendBtn');
+
+// EmailJS Configuration
+const EMAILJS_PUBLIC_KEY = 'xvEcGWirohXSO7TGs';
+const EMAILJS_SERVICE_ID = 'service_xtpdki5';
+const EMAILJS_TEMPLATE_ID = 'template_rfg1pl4';
+
+// Initialize EmailJS
+if (typeof emailjs !== 'undefined') {
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+}
 
 if (contactForm && formStatus && sendBtn) {
   contactForm.addEventListener('submit', async (e) => {
@@ -66,26 +76,28 @@ if (contactForm && formStatus && sendBtn) {
     sendBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Sending...';
     formStatus.textContent = '';
     
-    // Get form data
-    const formData = new FormData(contactForm);
-    
     try {
-      const response = await fetch(contactForm.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
+      // Get form values
+      const templateParams = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
+      };
       
-      if (response.ok) {
-        formStatus.textContent = 'Message sent successfully! I\'ll get back to you soon.';
-        formStatus.className = 'small text-success';
-        contactForm.reset();
-      } else {
-        throw new Error('Form submission failed');
-      }
+      // Send email using EmailJS
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams
+      );
+      
+      // Success
+      formStatus.textContent = 'Message sent successfully! I\'ll get back to you soon.';
+      formStatus.className = 'small text-success';
+      contactForm.reset();
+      
     } catch (error) {
+      console.error('EmailJS Error:', error);
       formStatus.textContent = 'Error sending message. Please email directly at omarkhraim@hotmail.com';
       formStatus.className = 'small text-danger';
     } finally {
